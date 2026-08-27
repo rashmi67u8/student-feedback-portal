@@ -1,0 +1,124 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    margin: 0;
+    padding: 30px;
+    min-height: 100vh;
+}
+
+.container {
+    max-width: 900px;
+    margin: auto;
+    background: #ffffff;
+    padding: 0;
+    border-radius: 14px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.25);
+    overflow: hidden;
+}
+
+.container h2 {
+    background: linear-gradient(90deg, #2563eb, #7c3aed);
+    color: white;
+    margin: 0;
+    padding: 22px 25px;
+    font-size: 24px;
+}
+
+form, table, .filter-form, p {
+    padding-left: 25px;
+    padding-right: 25px;
+}
+
+form {
+    padding-top: 20px;
+    padding-bottom: 25px;
+}
+
+form label {
+    display: block;
+    margin-top: 14px;
+    font-weight: bold;
+    color: #374151;
+}
+
+input, select, textarea {
+    width: 100%;
+    padding: 10px;
+    margin-top: 5px;
+    border: 2px solid #e5e7eb;
+    border-radius: 6px;
+    font-size: 14px;
+    transition: border-color 0.2s;
+}
+
+input:focus, select:focus, textarea:focus {
+    border-color: #7c3aed;
+    outline: none;
+}
+
+button {
+    margin-top: 18px;
+    padding: 10px 22px;
+    background: linear-gradient(90deg, #2563eb, #7c3aed);
+    color: #fff;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+button:hover {
+    opacity: 0.9;
+}
+
+table {
+    width: calc(100% - 50px);
+    border-collapse: collapse;
+    margin: 20px 25px;
+}
+
+th, td {
+    border: 1px solid #e5e7eb;
+    padding: 10px;
+    text-align: left;
+}
+
+th {
+    background: linear-gradient(90deg, #2563eb, #7c3aed);
+    color: white;
+    text-transform: uppercase;
+    font-size: 12px;
+    letter-spacing: 0.5px;
+}
+
+tr:nth-child(even) { background: #f9fafb; }
+
+.priority-high { background: #fecaca !important; }
+.priority-medium { background: #fef08a !important; }
+.priority-low { background: #bbf7d0 !important; }
+
+.filter-form {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    margin: 20px 25px 0;
+}
+
+.filter-form select {
+    width: auto;
+}
+
+a {
+    color: #7c3aed;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+a:hover { text-decoration: underline; }
+
+p { padding-bottom: 20px; }

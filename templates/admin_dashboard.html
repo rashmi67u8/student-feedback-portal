@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Admin Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h2>Admin Dashboard</h2>
+
+        <form method="GET" action="/admin" class="filter-form">
+            <select name="dept">
+                <option value="">All Departments</option>
+                <option value="CSE" {% if request.args.get('dept') == 'CSE' %}selected{% endif %}>CSE</option>
+                <option value="ISE" {% if request.args.get('dept') == 'ISE' %}selected{% endif %}>ISE</option>
+                <option value="ECE" {% if request.args.get('dept') == 'ECE' %}selected{% endif %}>ECE</option>
+                <option value="EEE" {% if request.args.get('dept') == 'EEE' %}selected{% endif %}>EEE</option>
+                <option value="Mech" {% if request.args.get('dept') == 'Mech' %}selected{% endif %}>Mechanical</option>
+                <option value="Civil" {% if request.args.get('dept') == 'Civil' %}selected{% endif %}>Civil</option>
+            </select>
+
+            <select name="priority">
+                <option value="">All Priorities</option>
+                <option value="Low" {% if request.args.get('priority') == 'Low' %}selected{% endif %}>Low</option>
+                <option value="Medium" {% if request.args.get('priority') == 'Medium' %}selected{% endif %}>Medium</option>
+                <option value="High" {% if request.args.get('priority') == 'High' %}selected{% endif %}>High</option>
+            </select>
+
+            <button type="submit">Filter</button>
+            <a href="/admin">Reset</a>
+        </form>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Name</th>
+                    <th>Department</th>
+                    <th>Message</th>
+                    <th>Priority</th>
+                    <th>Submitted At</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for entry in entries %}
+                <tr class="priority-{{ entry.priority|lower }}">
+                    <td>{{ entry.id }}</td>
+                    <td>{{ entry.name }}</td>
+                    <td>{{ entry.department }}</td>
+                    <td>{{ entry.message }}</td>
+                    <td>{{ entry.priority }}</td>
+                    <td>{{ entry.submitted_at.strftime('%d-%m-%Y %H:%M') }}</td>
+                </tr>
+                {% else %}
+                <tr><td colspan="6">No feedback entries found.</td></tr>
+                {% endfor %}
+            </tbody>
+        </table>
+        <p><a href="/">Back to Form</a></p>
+    </div>
+</body>
+</html>
